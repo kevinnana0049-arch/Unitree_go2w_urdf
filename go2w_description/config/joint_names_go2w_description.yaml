@@ -1,0 +1,61 @@
+controller_manager:
+  ros__parameters:
+    update_rate: 500
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    leg_controller:
+      type: forward_command_controller/ForwardCommandController
+
+    wheel_controller:
+      type: forward_command_controller/ForwardCommandController
+
+
+gazebo_ros2_control:
+  ros__parameters:
+    pid_gains:
+      position:
+        FL_hip_joint:   {kp: 400.0, ki: 0.0, kd: 10.0, max_integral_error: 0.0}
+        FL_thigh_joint: {kp: 600.0, ki: 0.0, kd: 15.0, max_integral_error: 0.0}
+        FL_calf_joint:  {kp: 600.0, ki: 0.0, kd: 15.0, max_integral_error: 0.0}
+
+        FR_hip_joint:   {kp: 400.0, ki: 0.0, kd: 10.0, max_integral_error: 0.0}
+        FR_thigh_joint: {kp: 600.0, ki: 0.0, kd: 15.0, max_integral_error: 0.0}
+        FR_calf_joint:  {kp: 600.0, ki: 0.0, kd: 15.0, max_integral_error: 0.0}
+
+        RL_hip_joint:   {kp: 400.0, ki: 0.0, kd: 10.0, max_integral_error: 0.0}
+        RL_thigh_joint: {kp: 600.0, ki: 0.0, kd: 15.0, max_integral_error: 0.0}
+        RL_calf_joint:  {kp: 600.0, ki: 0.0, kd: 15.0, max_integral_error: 0.0}
+
+        RR_hip_joint:   {kp: 400.0, ki: 0.0, kd: 10.0, max_integral_error: 0.0}
+        RR_thigh_joint: {kp: 600.0, ki: 0.0, kd: 15.0, max_integral_error: 0.0}
+        RR_calf_joint:  {kp: 600.0, ki: 0.0, kd: 15.0, max_integral_error: 0.0}
+
+
+leg_controller:
+  ros__parameters:
+    joints:
+      - FL_hip_joint
+      - FL_thigh_joint
+      - FL_calf_joint
+      - FR_hip_joint
+      - FR_thigh_joint
+      - FR_calf_joint
+      - RL_hip_joint
+      - RL_thigh_joint
+      - RL_calf_joint
+      - RR_hip_joint
+      - RR_thigh_joint
+      - RR_calf_joint
+    interface_name: position
+
+
+wheel_controller:
+  ros__parameters:
+    joints:
+      - FL_foot_joint
+      - FR_foot_joint
+      - RL_foot_joint
+      - RR_foot_joint
+    interface_name: velocity

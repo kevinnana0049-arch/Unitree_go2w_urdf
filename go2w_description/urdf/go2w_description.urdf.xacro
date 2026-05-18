@@ -1,0 +1,1022 @@
+<?xml version="1.0"?>
+<robot name="go2w_description" xmlns:xacro="http://ros.org/wiki/xacro">
+
+  <material name="black">
+    <color rgba="0.1 0.1 0.1 1.0"/>
+  </material>
+
+  <material name="white">
+    <color rgba="1.0 1.0 1.0 1.0"/>
+  </material>
+
+  <material name="silver">
+    <color rgba="0.8 0.8 0.8 1.0"/>
+  </material>
+
+  <!-- ===================== Base ===================== -->
+
+  <link name="base_footprint"/>
+
+  <joint name="base_joint" type="fixed">
+    <parent link="base_footprint"/>
+    <child link="base"/>
+    <origin xyz="0 0 0.392" rpy="0 0 0"/>
+  </joint>
+
+  <link name="base">
+    <inertial>
+      <origin xyz="0.021112 0 -0.005366" rpy="0 0 0"/>
+      <mass value="6.921"/>
+      <inertia
+        ixx="0.02448"
+        ixy="0.00012166"
+        ixz="0.0014849"
+        iyy="0.098077"
+        iyz="-3.12E-05"
+        izz="0.107"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/base.dae"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <box size="0.3762 0.0935 0.114"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <!-- ===================== Head ===================== -->
+
+  <link name="Head_upper">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="9.6e-06" ixy="0" ixz="0" iyy="9.6e-06" iyz="0" izz="9.6e-06"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.09"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <cylinder radius="0.06" length="0.09"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Head_upper_joint" type="fixed">
+    <origin xyz="0.285 0 0.01" rpy="0 0 0"/>
+    <parent link="base"/>
+    <child link="Head_upper"/>
+  </joint>
+
+  <link name="Head_lower">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="9.6e-06" ixy="0" ixz="0" iyy="9.6e-06" iyz="0" izz="9.6e-06"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.06"/>
+      </geometry>
+      <material name="black"/>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <sphere radius="0.06"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="Head_lower_joint" type="fixed">
+    <origin xyz="0.008 0 -0.07" rpy="0 0 0"/>
+    <parent link="Head_upper"/>
+    <child link="Head_lower"/>
+  </joint>
+
+  <!-- ===================== Front Left Leg ===================== -->
+
+  <link name="FL_hip">
+    <inertial>
+      <origin xyz="-0.0054 0.00194 -0.000105" rpy="0 0 0"/>
+      <mass value="0.678"/>
+      <inertia ixx="0.00048" ixy="-3.01E-06" ixz="1.11E-06"
+               iyy="0.000884" iyz="-1.42E-06" izz="0.000596"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/hip.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0.08 0" rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.046"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FL_hip_joint" type="revolute">
+    <origin xyz="0.1934 0.0465 0" rpy="0 0 0"/>
+    <parent link="base"/>
+    <child link="FL_hip"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="FL_thigh">
+    <inertial>
+      <origin xyz="-0.00374 -0.0223 -0.0327" rpy="0 0 0"/>
+      <mass value="1.152"/>
+      <inertia ixx="0.00584" ixy="8.72E-05" ixz="-0.000289"
+               iyy="0.0058" iyz="0.000808" izz="0.00103"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/thigh.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="0 1.5707963267948966 0"/>
+      <geometry>
+        <box size="0.11 0.0245 0.034"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FL_thigh_joint" type="revolute">
+    <origin xyz="0 0.0955 0" rpy="0 0 0"/>
+    <parent link="FL_hip"/>
+    <child link="FL_thigh"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5707963267948966" upper="3.4907" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="FL_calf">
+    <inertial>
+      <origin xyz="0.00548 -0.000975 -0.115" rpy="0 0 0"/>
+      <mass value="0.154"/>
+      <inertia ixx="0.00108" ixy="3.4E-07" ixz="1.72E-05"
+               iyy="0.0011" iyz="8.28E-06" izz="3.29E-05"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/calf.stl"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0.008 0 -0.06" rpy="0 -0.21 0"/>
+      <geometry>
+        <cylinder length="0.12" radius="0.012"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FL_calf_joint" type="revolute">
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+    <parent link="FL_thigh"/>
+    <child link="FL_calf"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.7227" upper="-0.83776" effort="35.55" velocity="20.07"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="FL_calflower">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <joint name="FL_calflower_joint" type="fixed">
+    <origin xyz="0.020 0 -0.148" rpy="0 0.05 0"/>
+    <parent link="FL_calf"/>
+    <child link="FL_calflower"/>
+  </joint>
+
+  <link name="FL_calflower1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <joint name="FL_calflower1_joint" type="fixed">
+    <origin xyz="-0.01 0 -0.04" rpy="0 0.48 0"/>
+    <parent link="FL_calflower"/>
+    <child link="FL_calflower1"/>
+  </joint>
+
+  <link name="FL_foot_motor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.646"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.0016" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="FL_foot_motor_joint" type="fixed">
+    <origin xyz="0 0.01 -0.2264" rpy="0 0 0"/>
+    <parent link="FL_calf"/>
+    <child link="FL_foot_motor"/>
+  </joint>
+
+  <link name="FL_foot">
+    <inertial>
+      <origin xyz="0 0.06 0" rpy="0 0 0"/>
+      <mass value="0.520"/>
+      <inertia ixx="0.0007" ixy="0" ixz="0" iyy="0.0012" iyz="0" izz="0.0007"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/left_wheel.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0.06 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.065" length="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FL_foot_joint" type="continuous">
+    <origin xyz="0 0 -0.2264" rpy="0 0 0"/>
+    <parent link="FL_calf"/>
+    <child link="FL_foot"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.05" friction="0.0"/>
+  </joint>
+
+  <!-- ===================== Front Right Leg ===================== -->
+
+  <link name="FR_hip">
+    <inertial>
+      <origin xyz="-0.0054 -0.00194 -0.000105" rpy="0 0 0"/>
+      <mass value="0.678"/>
+      <inertia ixx="0.00048" ixy="3.01E-06" ixz="1.11E-06"
+               iyy="0.000884" iyz="1.42E-06" izz="0.000596"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="3.1415 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/hip.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 -0.08 0" rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.046"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FR_hip_joint" type="revolute">
+    <origin xyz="0.1934 -0.0465 0" rpy="0 0 0"/>
+    <parent link="base"/>
+    <child link="FR_hip"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="FR_thigh">
+    <inertial>
+      <origin xyz="-0.00374 0.0223 -0.0327" rpy="0 0 0"/>
+      <mass value="1.152"/>
+      <inertia ixx="0.00584" ixy="-8.72E-05" ixz="-0.000289"
+               iyy="0.0058" iyz="-0.000808" izz="0.00103"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/thigh_mirror.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="0 1.5707963267948966 0"/>
+      <geometry>
+        <box size="0.11 0.0245 0.034"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FR_thigh_joint" type="revolute">
+    <origin xyz="0 -0.0955 0" rpy="0 0 0"/>
+    <parent link="FR_hip"/>
+    <child link="FR_thigh"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.5707963267948966" upper="3.4907" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="FR_calf">
+    <inertial>
+      <origin xyz="0.00548 0.000975 -0.115" rpy="0 0 0"/>
+      <mass value="0.154"/>
+      <inertia ixx="0.00108" ixy="-3.4E-07" ixz="1.72E-05"
+               iyy="0.0011" iyz="-8.28E-06" izz="3.29E-05"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/calf_mirror.stl"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0.01 0 -0.06" rpy="0 -0.2 0"/>
+      <geometry>
+        <cylinder length="0.12" radius="0.013"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FR_calf_joint" type="revolute">
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+    <parent link="FR_thigh"/>
+    <child link="FR_calf"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.83776" upper="2.7227" effort="35.55" velocity="20.07"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="FR_calflower">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <joint name="FR_calflower_joint" type="fixed">
+    <origin xyz="0.020 0 -0.148" rpy="0 0.05 0"/>
+    <parent link="FR_calf"/>
+    <child link="FR_calflower"/>
+  </joint>
+
+  <link name="FR_calflower1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <joint name="FR_calflower1_joint" type="fixed">
+    <origin xyz="-0.01 0 -0.04" rpy="0 0.48 0"/>
+    <parent link="FR_calflower"/>
+    <child link="FR_calflower1"/>
+  </joint>
+
+  <link name="FR_foot_motor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.646"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.0016" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="FR_foot_motor_joint" type="fixed">
+    <origin xyz="0 -0.01 -0.2264" rpy="0 0 0"/>
+    <parent link="FR_calf"/>
+    <child link="FR_foot_motor"/>
+  </joint>
+
+  <link name="FR_foot">
+    <inertial>
+      <origin xyz="0 -0.06 0" rpy="0 0 0"/>
+      <mass value="0.520"/>
+      <inertia ixx="0.0007" ixy="0" ixz="0" iyy="0.0012" iyz="0" izz="0.0007"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/right_wheel.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 -0.06 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.065" length="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="FR_foot_joint" type="continuous">
+    <origin xyz="0 0 -0.2264" rpy="0 0 0"/>
+    <parent link="FR_calf"/>
+    <child link="FR_foot"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.05" friction="0.0"/>
+  </joint>
+
+  <!-- ===================== Rear Left Leg ===================== -->
+
+  <link name="RL_hip">
+    <inertial>
+      <origin xyz="0.0054 0.00194 -0.000105" rpy="0 0 0"/>
+      <mass value="0.678"/>
+      <inertia ixx="0.00048" ixy="3.01E-06" ixz="-1.11E-06"
+               iyy="0.000884" iyz="-1.42E-06" izz="0.000596"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 3.1415 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/hip.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0.08 0" rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.046"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RL_hip_joint" type="revolute">
+    <origin xyz="-0.1934 0.0465 0" rpy="0 0 0"/>
+    <parent link="base"/>
+    <child link="RL_hip"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="RL_thigh">
+    <inertial>
+      <origin xyz="-0.00374 -0.0223 -0.0327" rpy="0 0 0"/>
+      <mass value="1.152"/>
+      <inertia ixx="0.00584" ixy="8.72E-05" ixz="-0.000289"
+               iyy="0.0058" iyz="0.000808" izz="0.00103"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/thigh.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="0 1.5707963267948966 0"/>
+      <geometry>
+        <box size="0.11 0.0245 0.034"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RL_thigh_joint" type="revolute">
+    <origin xyz="0 0.0955 0" rpy="0 0 0"/>
+    <parent link="RL_hip"/>
+    <child link="RL_thigh"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5236" upper="4.5379" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="RL_calf">
+    <inertial>
+      <origin xyz="0.00548 -0.000975 -0.115" rpy="0 0 0"/>
+      <mass value="0.154"/>
+      <inertia ixx="0.00108" ixy="3.4E-07" ixz="1.72E-05"
+               iyy="0.0011" iyz="8.28E-06" izz="3.29E-05"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/calf.stl"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0.01 0 -0.06" rpy="0 -0.2 0"/>
+      <geometry>
+        <cylinder length="0.12" radius="0.013"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RL_calf_joint" type="revolute">
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+    <parent link="RL_thigh"/>
+    <child link="RL_calf"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.7227" upper="-0.83776" effort="35.55" velocity="20.07"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="RL_calflower">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <joint name="RL_calflower_joint" type="fixed">
+    <origin xyz="0.020 0 -0.148" rpy="0 0.05 0"/>
+    <parent link="RL_calf"/>
+    <child link="RL_calflower"/>
+  </joint>
+
+  <link name="RL_calflower1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <joint name="RL_calflower1_joint" type="fixed">
+    <origin xyz="-0.01 0 -0.04" rpy="0 0.48 0"/>
+    <parent link="RL_calflower"/>
+    <child link="RL_calflower1"/>
+  </joint>
+
+  <link name="RL_foot_motor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.646"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.0016" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="RL_foot_motor_joint" type="fixed">
+    <origin xyz="0 0.01 -0.2264" rpy="0 0 0"/>
+    <parent link="RL_calf"/>
+    <child link="RL_foot_motor"/>
+  </joint>
+
+  <link name="RL_foot">
+    <inertial>
+      <origin xyz="0 0.06 0" rpy="0 0 0"/>
+      <mass value="0.520"/>
+      <inertia ixx="0.0007" ixy="0" ixz="0" iyy="0.0012" iyz="0" izz="0.0007"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/left_wheel.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0.06 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.065" length="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RL_foot_joint" type="continuous">
+    <origin xyz="0 0 -0.2264" rpy="0 0 0"/>
+    <parent link="RL_calf"/>
+    <child link="RL_foot"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.05" friction="0.0"/>
+  </joint>
+
+  <!-- ===================== Rear Right Leg ===================== -->
+
+  <link name="RR_hip">
+    <inertial>
+      <origin xyz="0.0054 -0.00194 -0.000105" rpy="0 0 0"/>
+      <mass value="0.678"/>
+      <inertia ixx="0.00048" ixy="-3.01E-06" ixz="-1.11E-06"
+               iyy="0.000884" iyz="1.42E-06" izz="0.000596"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="3.1415 3.1415 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/hip.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 -0.08 0" rpy="1.5707963267948966 0 0"/>
+      <geometry>
+        <cylinder length="0.04" radius="0.046"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RR_hip_joint" type="revolute">
+    <origin xyz="-0.1934 -0.0465 0" rpy="0 0 0"/>
+    <parent link="base"/>
+    <child link="RR_hip"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-1.0472" upper="1.0472" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="RR_thigh">
+    <inertial>
+      <origin xyz="-0.00374 0.0223 -0.0327" rpy="0 0 0"/>
+      <mass value="1.152"/>
+      <inertia ixx="0.00584" ixy="-8.72E-05" ixz="-0.000289"
+               iyy="0.0058" iyz="-0.000808" izz="0.00103"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/thigh_mirror.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 0 -0.1065" rpy="0 1.5707963267948966 0"/>
+      <geometry>
+        <box size="0.11 0.0245 0.034"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RR_thigh_joint" type="revolute">
+    <origin xyz="0 -0.0955 0" rpy="0 0 0"/>
+    <parent link="RR_hip"/>
+    <child link="RR_thigh"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.5236" upper="4.5379" effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="RR_calf">
+    <inertial>
+      <origin xyz="0.00548 0.000975 -0.115" rpy="0 0 0"/>
+      <mass value="0.154"/>
+      <inertia ixx="0.00108" ixy="-3.4E-07" ixz="1.72E-05"
+               iyy="0.0011" iyz="-8.28E-06" izz="3.29E-05"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/calf_mirror.stl"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0.01 0 -0.06" rpy="0 -0.2 0"/>
+      <geometry>
+        <cylinder length="0.12" radius="0.013"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RR_calf_joint" type="revolute">
+    <origin xyz="0 0 -0.213" rpy="0 0 0"/>
+    <parent link="RR_thigh"/>
+    <child link="RR_calf"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.83776" upper="2.7227" effort="35.55" velocity="20.07"/>
+    <dynamics damping="0.3" friction="0.02"/>
+  </joint>
+
+  <link name="RR_calflower">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <joint name="RR_calflower_joint" type="fixed">
+    <origin xyz="0.020 0 -0.148" rpy="0 0.05 0"/>
+    <parent link="RR_calf"/>
+    <child link="RR_calflower"/>
+  </joint>
+
+  <link name="RR_calflower1">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="1e-5" ixy="0" ixz="0" iyy="1e-5" iyz="0" izz="1e-5"/>
+    </inertial>
+  </link>
+
+  <joint name="RR_calflower1_joint" type="fixed">
+    <origin xyz="-0.01 0 -0.04" rpy="0 0.48 0"/>
+    <parent link="RR_calflower"/>
+    <child link="RR_calflower1"/>
+  </joint>
+
+  <link name="RR_foot_motor">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.646"/>
+      <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.0016" iyz="0" izz="0.001"/>
+    </inertial>
+  </link>
+
+  <joint name="RR_foot_motor_joint" type="fixed">
+    <origin xyz="0 -0.01 -0.2264" rpy="0 0 0"/>
+    <parent link="RR_calf"/>
+    <child link="RR_foot_motor"/>
+  </joint>
+
+  <link name="RR_foot">
+    <inertial>
+      <origin xyz="0 -0.06 0" rpy="0 0 0"/>
+      <mass value="0.520"/>
+      <inertia ixx="0.0007" ixy="0" ixz="0" iyy="0.0012" iyz="0" izz="0.0007"/>
+    </inertial>
+
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry>
+        <mesh filename="package://go2w_description/dae/right_wheel.dae"/>
+      </geometry>
+    </visual>
+
+    <collision>
+      <origin xyz="0 -0.06 0" rpy="1.57079632679 0 0"/>
+      <geometry>
+        <cylinder radius="0.065" length="0.05"/>
+      </geometry>
+    </collision>
+  </link>
+
+  <joint name="RR_foot_joint" type="continuous">
+    <origin xyz="0 0 -0.2264" rpy="0 0 0"/>
+    <parent link="RR_calf"/>
+    <child link="RR_foot"/>
+    <axis xyz="0 1 0"/>
+    <limit effort="23.7" velocity="30.1"/>
+    <dynamics damping="0.05" friction="0.0"/>
+  </joint>
+
+  <!-- ===================== Sensors ===================== -->
+
+  <link name="imu">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="1e-4" ixy="0" ixz="0" iyy="1e-4" iyz="0" izz="1e-4"/>
+    </inertial>
+  </link>
+
+  <joint name="imu_joint" type="fixed">
+    <origin xyz="-0.02557 0 0.04232" rpy="0 0 0"/>
+    <parent link="base"/>
+    <child link="imu"/>
+  </joint>
+
+  <link name="radar">
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="0.1"/>
+      <inertia ixx="1e-4" ixy="0" ixz="0" iyy="1e-4" iyz="0" izz="1e-4"/>
+    </inertial>
+  </link>
+
+  <joint name="radar_joint" type="fixed">
+    <origin xyz="0.28945 0 -0.046825" rpy="0 2.8782 0"/>
+    <parent link="base"/>
+    <child link="radar"/>
+  </joint>
+
+  <!-- ===================== Gazebo Contact Settings ===================== -->
+
+  <gazebo>
+    <self_collide>false</self_collide>
+  </gazebo>
+
+  <gazebo reference="FL_foot">
+    <material>Gazebo/DarkGrey</material>
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <maxVel>1.0</maxVel>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="FR_foot">
+    <material>Gazebo/DarkGrey</material>
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <maxVel>1.0</maxVel>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="RL_foot">
+    <material>Gazebo/DarkGrey</material>
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <maxVel>1.0</maxVel>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="RR_foot">
+    <material>Gazebo/DarkGrey</material>
+    <mu1>1.5</mu1>
+    <mu2>1.5</mu2>
+    <kp>1000000.0</kp>
+    <kd>100.0</kd>
+    <maxVel>1.0</maxVel>
+    <minDepth>0.001</minDepth>
+  </gazebo>
+
+  <gazebo reference="Head_upper_joint">
+    <disableFixedJointReduction>true</disableFixedJointReduction>
+  </gazebo>
+
+  <gazebo reference="Head_lower_joint">
+    <disableFixedJointReduction>true</disableFixedJointReduction>
+  </gazebo>
+
+  <!-- ===================== ros2_control ===================== -->
+
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gazebo_ros2_control/GazeboSystem</plugin>
+    </hardware>
+
+    <joint name="FL_hip_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="FL_thigh_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.8</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="FL_calf_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">-1.5</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="FR_hip_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="FR_thigh_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.8</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="FR_calf_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">1.5</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="RL_hip_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="RL_thigh_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.8</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="RL_calf_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">-1.5</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="RR_hip_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="RR_thigh_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">0.8</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="RR_calf_joint">
+      <command_interface name="position"/>
+      <state_interface name="position">
+        <param name="initial_value">1.5</param>
+      </state_interface>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="FL_foot_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="FR_foot_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="RL_foot_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+
+    <joint name="RR_foot_joint">
+      <command_interface name="velocity"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+  </ros2_control>
+
+  <!-- ===================== Gazebo ros2_control Plugin ===================== -->
+
+  <gazebo>
+    <plugin name="gazebo_ros2_control" filename="libgazebo_ros2_control.so">
+      <robot_param>robot_description</robot_param>
+      <robot_param_node>robot_state_publisher</robot_param_node>
+      <hold_joints>true</hold_joints>
+      <parameters>$(find go2w_description)/config/joint_names_go2w_description.yaml</parameters>
+    </plugin>
+  </gazebo>
+
+</robot>
